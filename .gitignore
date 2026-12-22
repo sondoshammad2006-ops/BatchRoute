@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env*
+.aws/
+*.pem
+*.key
+secrets.toml
+data/
+models/
+outputs/

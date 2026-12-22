@@ -1,0 +1,93 @@
+[
+  {
+    "name": "Plan two deliveries",
+    "viewport": "desktop",
+    "covers": [
+      "arrival comparison",
+      "route choice",
+      "sequence details"
+    ],
+    "steps": [
+      "Open Nearby customers",
+      "Select Late pickup",
+      "Open How was this route chosen?"
+    ],
+    "expected": "Omar has solo arrival 12:28 and shared arrival 12:30 initially. Late pickup recommends separate couriers and shows both sequences in details.",
+    "description": "Plan two deliveries in BatchRoute",
+    "sanity": true
+  },
+  {
+    "name": "Explore Jerusalem",
+    "viewport": "desktop",
+    "covers": [
+      "map layers",
+      "fit",
+      "map pin relocation"
+    ],
+    "steps": [
+      "Open Nearby customers and scroll to Jerusalem",
+      "Select Separate and check the map summary",
+      "Select Combined and check the summary",
+      "Select Omar from Move a stop and click an empty part of the map",
+      "Click Fit route"
+    ],
+    "expected": "Separate shows 6.00 km and Combined shows 3.60 km. Moving Omar creates My scenario with updated positions. All pins fit after Fit route.",
+    "description": "Explore Jerusalem in BatchRoute"
+  },
+  {
+    "name": "Enter order times",
+    "viewport": "mobile",
+    "covers": [
+      "editor",
+      "validation",
+      "custom times",
+      "individual promises",
+      "reserve protection"
+    ],
+    "steps": [
+      "Click Edit orders on Nearby customers",
+      "Set the first ready time to 11:45 and click Compare deliveries",
+      "Change it to 12:12 and resubmit",
+      "Edit orders again and change only Layan ready time to 12:18, then compare.",
+      "Set both ready times to 12:23 and compare again."
+    ],
+    "expected": "Invalid time is rejected. Correcting it shows My scenario. At 12:18 Omar can wait six extra minutes with promises unchanged at 12:40 and 12:48. At 12:23 separate couriers are recommended because Omar has only one minute left.",
+    "description": "Enter order times in BatchRoute"
+  },
+  {
+    "name": "Create a route",
+    "viewport": "desktop",
+    "covers": [
+      "new scenario",
+      "distance validation",
+      "scenario switching"
+    ],
+    "steps": [
+      "Click New scenario",
+      "Enter 12:00, 12:12, 2.4 for Omar and 12:03, 12:14, 3.6 for Layan",
+      "Enter 9 between customers and submit",
+      "Correct to 1.2 and submit",
+      "Select Layan first"
+    ],
+    "expected": "Invalid distances are rejected. The corrected case saves 2.40 km. Layan first puts Layan before Omar.",
+    "description": "Create a route in BatchRoute"
+  },
+  {
+    "name": "Review experiments",
+    "viewport": "mobile",
+    "covers": [
+      "simulation",
+      "test groups",
+      "export",
+      "navigation"
+    ],
+    "steps": [
+      "Open Simulation results",
+      "Select Scenario 9",
+      "Click Export CSV",
+      "Return to Order planner"
+    ],
+    "expected": "Scenario 9 shows 1,746 orders, 20 trips avoided, a CSV download starts and the planner opens.",
+    "description": "Review experiments in BatchRoute"
+  }
+]
